@@ -25,7 +25,7 @@ final class SelfReminderApi {
       };
       Response response = (await postHttp(Endpoints.selfReminder(), data));
 
-      if (response.statusCode == 200) {
+      if (response.statusCode == 200 || response.statusCode == 201) {
         final data = json.decode(json.encode(response.data));
         return data;
       } else {
